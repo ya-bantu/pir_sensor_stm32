@@ -1,4 +1,0 @@
-../Core/Src/clock_stm32.c:13:13:Clock_STM32_Init	32	static,ignoring_inline_asm
-../Core/Src/clock_stm32.c:31:17:Clock_STM32_GetTicks	24	static
-../Core/Src/clock_stm32.c:39:6:HAL_TIM_PeriodElapsedCallback	16	static
-../Core/Src/clock_stm32.c:46:6:Clock_STM32_CreateDriver	16	static

@@ -1,4 +1,0 @@
-../Core/Src/clock_stm32.c:13:13:Clock_STM32_Init	1
-../Core/Src/clock_stm32.c:31:17:Clock_STM32_GetTicks	1
-../Core/Src/clock_stm32.c:39:6:HAL_TIM_PeriodElapsedCallback	3
-../Core/Src/clock_stm32.c:46:6:Clock_STM32_CreateDriver	1

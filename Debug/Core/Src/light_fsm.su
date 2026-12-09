@@ -1,2 +1,0 @@
-../Core/Src/light_fsm.c:11:6:LightFSM_Init	16	static
-../Core/Src/light_fsm.c:17:6:LightFSM_Update	24	static
