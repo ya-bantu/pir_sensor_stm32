@@ -1,0 +1,5 @@
+/Users/christidourah/softwaredesign/stm32/PIR_MOTION_SENSOR/build/CMakeFiles/light_fsm.dir
+/Users/christidourah/softwaredesign/stm32/PIR_MOTION_SENSOR/build/CMakeFiles/test_light_fsm.dir
+/Users/christidourah/softwaredesign/stm32/PIR_MOTION_SENSOR/build/CMakeFiles/test.dir
+/Users/christidourah/softwaredesign/stm32/PIR_MOTION_SENSOR/build/CMakeFiles/edit_cache.dir
+/Users/christidourah/softwaredesign/stm32/PIR_MOTION_SENSOR/build/CMakeFiles/rebuild_cache.dir

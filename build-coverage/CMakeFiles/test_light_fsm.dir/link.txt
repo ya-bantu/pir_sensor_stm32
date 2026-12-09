@@ -1,0 +1,1 @@
+/usr/bin/cc -g -arch arm64 -Wl,-search_paths_first -Wl,-headerpad_max_install_names CMakeFiles/test_light_fsm.dir/tests/test_runner.c.o CMakeFiles/test_light_fsm.dir/tests/test_light_fsm.c.o CMakeFiles/test_light_fsm.dir/tests/unity/src/unity.c.o -o test_light_fsm  liblight_fsm.a

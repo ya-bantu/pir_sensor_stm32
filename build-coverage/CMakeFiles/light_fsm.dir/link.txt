@@ -1,0 +1,2 @@
+/usr/bin/ar qc liblight_fsm.a CMakeFiles/light_fsm.dir/Core/Src/light_fsm.c.o
+/usr/bin/ranlib liblight_fsm.a

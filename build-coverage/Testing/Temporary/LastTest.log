@@ -1,0 +1,27 @@
+Start testing: Dec 04 06:44 CET
+----------------------------------------------------------
+1/1 Testing: LightFSM_UnitTests
+1/1 Test: LightFSM_UnitTests
+Command: "/Users/christidourah/softwaredesign/stm32/PIR_MOTION_SENSOR/build-coverage/test_light_fsm"
+Directory: /Users/christidourah/softwaredesign/stm32/PIR_MOTION_SENSOR/build-coverage
+"LightFSM_UnitTests" start time: Dec 04 06:44 CET
+Output:
+----------------------------------------------------------
+/Users/christidourah/softwaredesign/stm32/PIR_MOTION_SENSOR/tests/test_runner.c:15:test_fsm_initialize_to_idle:PASS
+/Users/christidourah/softwaredesign/stm32/PIR_MOTION_SENSOR/tests/test_runner.c:17:test_fsm_state_should_be_light_on_when_motions_detected:PASS
+/Users/christidourah/softwaredesign/stm32/PIR_MOTION_SENSOR/tests/test_runner.c:19:test_light_should_remain_on_before_timeout:PASS
+/Users/christidourah/softwaredesign/stm32/PIR_MOTION_SENSOR/tests/test_runner.c:21:test_timeout_should_work_across_tick_rollover:PASS
+/Users/christidourah/softwaredesign/stm32/PIR_MOTION_SENSOR/tests/test_runner.c:23:test_light_should_be_off_when_not_motion_detected:PASS
+
+-----------------------
+5 Tests 0 Failures 0 Ignored 
+OK
+<end of output>
+Test time =   0.29 sec
+----------------------------------------------------------
+Test Passed.
+"LightFSM_UnitTests" end time: Dec 04 06:44 CET
+"LightFSM_UnitTests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 04 06:44 CET

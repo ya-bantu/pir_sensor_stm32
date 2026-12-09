@@ -1,0 +1,4 @@
+tests/unity
+build
+Debug
+build-coverage
