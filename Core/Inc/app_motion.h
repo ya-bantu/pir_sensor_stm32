@@ -8,6 +8,7 @@
 #ifndef INC_APP_MOTION_H_
 #define INC_APP_MOTION_H_
 
+#include "driver_status.h"
 #include "light_fsm.h"
 #include "led_driver.h"
 #include "pir_driver.h"
@@ -22,7 +23,7 @@ static volatile uint32_t system_ms = 0U;
 static volatile uint32_t motion_event_ticks = 0U;
 static volatile uint32_t motion_event_pending = 0U;
 
-void App_Motion_Init(
+DriverStatus_t App_Motion_Init(
 		const LED_Driver_t *led,
 		const PIR_Driver_t *pir,
 		const Clock_Driver_t *clock

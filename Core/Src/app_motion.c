@@ -20,11 +20,28 @@ static const PIR_Driver_t *pir_driver;
 LightFSM_t light_fsm;
 
 
-void App_Motion_Init(
+DriverStatus_t App_Motion_Init(
 		const LED_Driver_t* led,
 		const PIR_Driver_t* pir,
 		const Clock_Driver_t *clock
 	){
+
+	if(led == NULL || pir == NULL || clock == NULL){
+		return DRIVER_INVALID_ARGUMENT;
+	}
+
+	if(clock->init == NULL || clock->get_ticks == NULL){
+		return DRIVER_INVALID_ARGUMENT;
+	}
+
+	if(pir->init == NULL || pir->read_event == NULL){
+		return DRIVER_INVALID_ARGUMENT;
+	}
+
+	if(led->init == NULL || led->set_state == NULL){
+		return DRIVER_INVALID_ARGUMENT;
+	}
+
 
 	led_driver = led;
 	pir_driver = pir;
@@ -33,9 +50,30 @@ void App_Motion_Init(
 
 	LightFSM_Init(&light_fsm);
 
-	led_driver->init(led_driver->context);
-	clock_driver->init(clock_driver->context);
-	pir_driver->init(pir_driver->context);
+	DriverStatus_t status;
+
+	status = clock_driver->init(clock_driver->context);
+
+	if(status != DRIVER_OK){
+		return status;
+	}
+
+	status = pir_driver->init(pir_driver->context);
+
+	if(status != DRIVER_OK){
+		return status;
+	}
+
+	status = led_driver->init(led_driver->context);
+
+	if(status != DRIVER_OK){
+		return status;
+	}
+
+
+
+
+	return DRIVER_OK;
 }
 
 void LightState_Update(LightFSM_t* fsm){

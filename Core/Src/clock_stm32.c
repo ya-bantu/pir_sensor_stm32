@@ -10,20 +10,34 @@
 
 static Clock_STM32_Context_t* active_clock = NULL;
 
-static void Clock_STM32_Init(void* context){
+static DriverStatus_t Clock_STM32_Init(void* context){
+
+	if(context == NULL) return DRIVER_INVALID_ARGUMENT;
 
 	Clock_STM32_Context_t* clock = (Clock_STM32_Context_t*)context;
+
+	if(clock->htim == NULL){
+		return DRIVER_INVALID_ARGUMENT;
+	}
 
 	uint32_t primask = __get_PRIMASK();
 
 	__disable_irq();
 
 	clock->ticks = 0U;
-	active_clock = clock;
 
 	__set_PRIMASK(primask);
 
-	HAL_TIM_Base_Start_IT(active_clock->htim);
+	HAL_StatusTypeDef status =  HAL_TIM_Base_Start_IT(clock->htim);
+
+	if(status != HAL_OK){
+
+		return (status == HAL_BUSY) ? DRIVER_BUSY : DRIVER_ERROR;
+	}
+
+	active_clock = clock;
+
+	return DRIVER_OK;
 
 }
 

@@ -9,6 +9,7 @@
 #define INC_PIR_DRIVER_H_
 
 #include <stdint.h>
+#include "driver_status.h"
 
 typedef struct{
 	uint32_t motion_pending;
@@ -17,7 +18,7 @@ typedef struct{
 
 typedef struct{
 	void* context;
-	void(*init)(void *context);
+	DriverStatus_t(*init)(void *context);
 	uint8_t (*read_event)(void *context, PIR_Event_t* event);
 } PIR_Driver_t ;
 

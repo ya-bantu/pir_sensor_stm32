@@ -10,12 +10,13 @@
 
 
 #include <stdint.h>
+#include "driver_status.h"
 
 typedef struct{
 
 	void *context;
 
-	void(*init)(void *context);
+	DriverStatus_t (*init)(void *context);
 
 	void(*set_state)(void *context, uint8_t state);
 

@@ -21,6 +21,7 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+#include "driver_status.h"
 #include "app_motion.h"
 
 #include "led_stm32.h"
@@ -119,7 +120,11 @@ int main(void)
   PIR_STM32_CreateDriver(&pir_driver, &pir_context);
   Clock_STM32_CreateDriver(&clock_driver, &clock_context);
 
-  App_Motion_Init(&led_driver, &pir_driver, &clock_driver);
+  DriverStatus_t status = App_Motion_Init(&led_driver, &pir_driver, &clock_driver);
+
+  if(status != DRIVER_OK){
+	  Error_Handler();
+  }
 
   /* USER CODE END 2 */
 

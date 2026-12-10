@@ -11,9 +11,17 @@
 
 static PIR_STM32_Context_t *active_pir = NULL;
 
-static void PIR_STM32_Init(void* context){
+static DriverStatus_t PIR_STM32_Init(void* context){
+
+	if(context == NULL){
+		return DRIVER_INVALID_ARGUMENT;
+	}
 
 	PIR_STM32_Context_t *pir = (PIR_STM32_Context_t *)context;
+
+	if(pir->clock == NULL || pir->clock->get_ticks == NULL){
+		return DRIVER_INVALID_ARGUMENT;
+	}
 
 	uint32_t primask = __get_PRIMASK();
 
@@ -25,6 +33,8 @@ static void PIR_STM32_Init(void* context){
 	active_pir = pir;
 
 	__set_PRIMASK(primask);
+
+	return DRIVER_OK;
 
 }
 

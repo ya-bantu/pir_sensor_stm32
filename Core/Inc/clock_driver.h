@@ -9,10 +9,11 @@
 #define INC_CLOCK_DRIVER_H_
 
 #include <stdint.h>
+#include "driver_status.h"
 
 typedef struct{
 	void *context;
-	void(*init)(void *context);
+	DriverStatus_t(*init)(void *context);
 	uint32_t (*get_ticks)(void *context);
 
 } Clock_Driver_t;

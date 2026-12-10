@@ -12,13 +12,22 @@
 
 
 
-static void STM32_LED_Init(void *context){
+static DriverStatus_t STM32_LED_Init(void *context){
 
+	if(context == NULL){
+		return DRIVER_INVALID_ARGUMENT;
+	}
 
 	LED_STM32_Context_t *led = (LED_STM32_Context_t*)context;
 
+	if(led->port == NULL){
+		return DRIVER_INVALID_ARGUMENT;
+	}
+
 
 	HAL_GPIO_WritePin(led->port, led->pin, GPIO_PIN_RESET);
+
+	return DRIVER_OK;
 }
 
 static void STM32_LED_SetState(void *context, uint8_t state){
