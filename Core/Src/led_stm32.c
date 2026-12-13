@@ -30,6 +30,16 @@ static DriverStatus_t STM32_LED_Init(void *context){
 	return DRIVER_OK;
 }
 
+static DriverStatus_t LED_STM32_Deinit(void *context){
+	if(context == NULL){
+		return DRIVER_INVALID_ARGUMENT;
+	}
+
+	LED_STM32_Context_t *led = (LED_STM32_Context_t*)context;
+
+	return DRIVER_OK;
+}
+
 static void STM32_LED_SetState(void *context, uint8_t state){
 
 	LED_STM32_Context_t *led = (LED_STM32_Context_t*)context;
@@ -43,5 +53,6 @@ void LED_STM32_CreateDriver(LED_Driver_t *driver, LED_STM32_Context_t *context){
 
 	driver->context = context;
 	driver->init = STM32_LED_Init;
+	driver->deinit = LED_STM32_Deinit;
 	driver->set_state = STM32_LED_SetState;
 }

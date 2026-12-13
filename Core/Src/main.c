@@ -22,6 +22,7 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "driver_status.h"
+#include "driver_error.h"
 #include "app_motion.h"
 
 #include "led_stm32.h"
@@ -59,6 +60,8 @@ static LED_Driver_t led_driver;
 static PIR_STM32_Context_t pir_context;
 static LED_STM32_Context_t status_led_context;
 static Clock_STM32_Context_t clock_context;
+
+static DriverError_t app_error;
 
 /* USER CODE END PV */
 
@@ -120,7 +123,11 @@ int main(void)
   PIR_STM32_CreateDriver(&pir_driver, &pir_context);
   Clock_STM32_CreateDriver(&clock_driver, &clock_context);
 
-  DriverStatus_t status = App_Motion_Init(&led_driver, &pir_driver, &clock_driver);
+  DriverStatus_t status = App_Motion_Init(
+		  &led_driver,
+		  &pir_driver,
+		  &clock_driver,
+		  &app_error);
 
   if(status != DRIVER_OK){
 	  Error_Handler();

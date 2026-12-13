@@ -18,6 +18,8 @@ typedef struct{
 
 	DriverStatus_t (*init)(void *context);
 
+	DriverStatus_t (*deinit)(void *context);
+
 	void(*set_state)(void *context, uint8_t state);
 
 } LED_Driver_t;

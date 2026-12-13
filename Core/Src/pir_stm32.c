@@ -38,6 +38,17 @@ static DriverStatus_t PIR_STM32_Init(void* context){
 
 }
 
+static DriverStatus_t PIR_STM32_Deinit(void *context){
+	if(context == NULL) return DRIVER_INVALID_ARGUMENT;
+
+	PIR_STM32_Context_t *pir = (PIR_STM32_Context_t)context;
+
+
+	active_pir = NULL;
+
+	return DRIVER_OK;
+}
+
 static uint8_t PIR_STM32_ReadEvent(void *context, PIR_Event_t *event){
 
 	PIR_STM32_Context_t *pir = (PIR_STM32_Context_t*)context;
@@ -76,5 +87,6 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin){
 void PIR_STM32_CreateDriver(PIR_Driver_t *driver, PIR_STM32_Context_t *context){
 	driver->context = context;
 	driver->init = PIR_STM32_Init;
+	driver->deinit = PIR_STM32_Deinit;
 	driver->read_event = PIR_STM32_ReadEvent;
 }

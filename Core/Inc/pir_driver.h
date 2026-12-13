@@ -19,6 +19,7 @@ typedef struct{
 typedef struct{
 	void* context;
 	DriverStatus_t(*init)(void *context);
+	DriverStatus_t(*deinit)(void *context);
 	uint8_t (*read_event)(void *context, PIR_Event_t* event);
 } PIR_Driver_t ;
 

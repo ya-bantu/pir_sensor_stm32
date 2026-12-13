@@ -41,6 +41,27 @@ static DriverStatus_t Clock_STM32_Init(void* context){
 
 }
 
+static DriverStatus_t Clock_STM32_Deinit(void* context){
+
+	if(context == NULL) return DRIVER_INVALID_ARGUMENT;
+
+	Clock_STM32_Context_t * clock = (Clock_STM32_Context_t*)context;
+
+	if(clock->htim == NULL) return DRIVER_INVALID_ARGUMENT;
+
+	HAL_StatusTypeDef status = HAL_TIM_Base_Stop_IT(clock->htim);
+
+	if(status != HAL_OK){
+		return DRIVER_ERROR;
+	}
+
+	clock->ticks = 0U;
+
+	active_clock = NULL;
+
+	return DRIVER_OK;
+}
+
 
 static uint32_t Clock_STM32_GetTicks(void* context){
 
@@ -60,5 +81,6 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef* htim){
 void Clock_STM32_CreateDriver(Clock_Driver_t *clock, Clock_STM32_Context_t *context){
 	clock->context = context;
 	clock->get_ticks = Clock_STM32_GetTicks;
+	clock->deinit = Clock_STM32_Deinit;
 	clock->init = Clock_STM32_Init;
 }

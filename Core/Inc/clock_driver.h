@@ -13,6 +13,7 @@
 
 typedef struct{
 	void *context;
+	DriverStatus_t (*deinit)(void *context);
 	DriverStatus_t(*init)(void *context);
 	uint32_t (*get_ticks)(void *context);
 
